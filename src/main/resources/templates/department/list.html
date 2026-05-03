@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách phòng ban</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Quản lý Nhân sự</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/employee">Nhân viên</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/department">Phòng ban</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h2>Danh sách Phòng ban</h2>
+            </div>
+            <div class="col-md-6 text-right">
+                <a href="/department/add" class="btn btn-success">Thêm phòng ban</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Vị trí</th>
+                            <th>Số nhân viên</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="department : ${departments}">
+                            <td th:text="${department.id}"></td>
+                            <td th:text="${department.name}"></td>
+                            <td th:text="${department.location}"></td>
+                            <td>
+                                <span class="badge badge-info" th:text="${department.employees?.size() ?: 0}"></span>
+                            </td>
+                            <td>
+                                <div class="btn-group-action">
+                                    <a th:href="@{/department/{id}(id=${department.id})}" class="btn btn-sm btn-info">Xem</a>
+                                    <a th:href="@{/department/edit/{id}(id=${department.id})}" class="btn btn-sm btn-warning">Sửa</a>
+                                    <a th:href="@{/department/delete/{id}(id=${department.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Bạn chắc chắn không? Toàn bộ nhân viên sẽ bị xóa!')">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
